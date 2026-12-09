@@ -1,0 +1,6 @@
+item,status
+"oil, biomass, waste, imports",Excluded from model
+hourly variation,Not available; factors constant
+country-specific pollution controls,Not modeled
+plant efficiencies,Assumed
+India gas share,Assumed

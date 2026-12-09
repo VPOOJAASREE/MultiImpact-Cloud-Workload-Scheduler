@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-Impact Environmental Optimization 
+Framework for Adaptive Workload Orchestration in 
+Geo-Distributed Cloud Environments </title>
+<style>
+:root{
+  --bg:#f4f7fb;--surface:#fff;--ink:#172033;--muted:#667085;--line:#e4e9f1;
+  --accent:#167d62;--accent-soft:#e8f5f0;--blue:#315cbb;--blue-soft:#edf2ff;
+  --amber:#a15c08;--amber-soft:#fff5e5;--red:#b42318;--shadow:0 8px 24px rgba(20,35,60,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(115deg,#102b3f,#175b50);color:#fff;padding:25px clamp(18px,4vw,54px)}
+.header-inner{max-width:1440px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:10px;font-weight:700;color:#a9d9c9}
+h1{font-size:clamp(22px,3vw,30px);margin:5px 0;font-weight:700;letter-spacing:-.03em}
+header p{margin:0;color:#d2e5df;font-size:13px}
+.header-chip{border:1px solid #5c8e82;border-radius:999px;padding:7px 12px;color:#e4f3ee;font-size:12px;white-space:nowrap}
+nav{max-width:1440px;margin:0 auto;padding:18px clamp(18px,4vw,54px) 0;display:flex;gap:8px;flex-wrap:wrap}
+nav button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:9px 9px 0 0;padding:10px 16px;font:inherit;cursor:pointer}
+nav button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+main{max-width:1440px;margin:auto;padding:0 clamp(18px,4vw,54px) 48px}
+section{display:none;background:var(--surface);border:1px solid var(--line);border-radius:0 12px 12px 12px;padding:clamp(16px,2vw,26px);box-shadow:var(--shadow)}
+section.on{display:block}
+.section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}
+h2{font-size:18px;letter-spacing:-.02em;margin:0 0 4px}
+.sub{color:var(--muted);font-size:12.5px;margin:0}
+h3{font-size:14px;margin:0 0 12px}
+.banner{padding:11px 14px;border-radius:9px;background:var(--blue-soft);color:#294b94;font-size:12.5px;margin:12px 0 18px}
+.banner.warn{background:var(--amber-soft);color:var(--amber)}
+.banner.error{background:#fff0ef;color:var(--red)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 22px}
+.kpi{border:1px solid var(--line);border-radius:11px;padding:15px;background:var(--surface)}
+.kpi .label{font-size:11px;color:var(--muted);font-weight:600}
+.kpi .value{font-size:23px;font-weight:700;letter-spacing:-.03em;margin-top:5px}
+.kpi .hint{font-size:11px;color:var(--muted);margin-top:2px}
+.panel{border:1px solid var(--line);border-radius:11px;padding:16px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+label{display:block;font-size:11px;color:var(--muted);font-weight:600;margin-bottom:5px}
+input,select{width:100%;padding:9px 10px;border:1px solid #d7deea;border-radius:7px;background:#fff;color:var(--ink);font:inherit;min-width:0}
+input:focus,select:focus{outline:2px solid #b9dfd3;border-color:var(--accent)}
+button.primary{background:var(--accent);color:white;border:0;border-radius:8px;padding:10px 17px;font:inherit;font-weight:600;cursor:pointer}
+button.primary:disabled{opacity:.6;cursor:wait}
+.actions{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:16px 0}
+.result-card{border:1px solid var(--line);border-radius:11px;padding:15px;min-width:0}
+.result-card.best{border:1.5px solid var(--accent);background:#fbfefc}
+.result-card h3{display:flex;justify-content:space-between;align-items:center}
+.tag{display:inline-block;padding:3px 8px;border-radius:99px;background:#f0f3f7;color:#475467;font-size:10px;font-weight:700;letter-spacing:.03em}
+.tag.good{background:var(--accent-soft);color:var(--accent)}
+.tag.warn{background:var(--amber-soft);color:var(--amber)}
+.decision{font-size:19px;font-weight:700;margin:9px 0 2px}
+.muted{color:var(--muted);font-size:12px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:13px 0}
+.metric{background:#f7f9fc;border-radius:7px;padding:8px 9px}
+.metric span{display:block;color:var(--muted);font-size:10px}
+.metric b{font-size:13px}
+.why{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:9px;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:12px;min-width:720px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:#f8fafc;color:#526078;font-size:10px;text-transform:uppercase;letter-spacing:.05em;position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.small-note{font-size:11px;color:var(--muted);margin:9px 0}
+.loading{color:var(--muted);padding:16px 0}
+.error{color:var(--red);padding:12px;background:#fff0ef;border-radius:8px;margin-top:12px}
+.empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:9px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}}
+@media(max-width:560px){.header-inner{align-items:flex-start;flex-direction:column}.header-chip{display:none}.grid{grid-template-columns:1fr}.kpis{gap:8px}.kpi{padding:11px}.kpi .value{font-size:19px}section{padding:14px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="eyebrow">Research prototype · Geo-distributed computing</div>
+      <h1>Multi-Impact Environmental Optimization Framework for Adaptive Workload Orchestration in Geo-Distributed Cloud Environments</h1>
+      <p>Constraint-aware workload scheduling across multiple environmental impacts</p>
+    </div>
+    <div class="header-chip">RUN&nbsp; · &nbsp;WAIT&nbsp; · &nbsp;TRANSFER</div>
+  </div>
+</header>
+<nav>
+  <button class="on" data-t="overview">Overview & regions</button>
+  <button data-t="submit">Submit a job</button>
+  <button data-t="compare">Strategy comparison</button>
+</nav>
+<main>
+<section id="overview" class="on">
+  <div class="section-head">
+    <div><h2>Regional environment overview</h2><p class="sub">Compare configured regions, capacity and environmental factors.</p></div>
+    <span class="tag" id="regionCount">Loading regions</span>
+  </div>
+  <div id="regBanner" class="loading">Loading environmental data…</div>
+  <div class="kpis" id="regionKpis">
+    <div class="kpi"><div class="label">Configured regions</div><div class="value" id="kRegions">—</div><div class="hint">From regional configuration</div></div>
+    <div class="kpi"><div class="label">Active pollutant dimensions</div><div class="value" id="kPollutants">—</div><div class="hint">Available for scoring</div></div>
+    <div class="kpi"><div class="label">Environmental data class</div><div class="value" id="kDataClass">—</div><div class="hint">Configured source classification</div></div>
+    <div class="kpi"><div class="label">Region capacity</div><div class="value" id="kCapacity">—</div><div class="hint">Total configured vCPUs</div></div>
+  </div>
+  <div class="panel">
+    <h3>Regional comparison</h3>
+    <div class="table-wrap" id="regTable"><div class="loading">Loading…</div></div>
+    <p class="small-note">Pollutant columns show the 24-hour average in the API response. Missing values are unavailable, not zero.</p>
+  </div>
+</section>
+
+<section id="submit">
+  <div class="section-head"><div><h2>Submit a workload</h2><p class="sub">Enter job constraints and compare the existing scheduling strategies.</p></div></div>
+  <div class="panel">
+    <h3>Workload requirements</h3>
+    <div class="grid">
+      <div><label for="name">Job name</label><input id="name" value="my-job"></div>
+      <div><label for="vcpu">vCPUs</label><input id="vcpu" type="number" min="1" value="8"></div>
+      <div><label for="memGb">Memory (GB)</label><input id="memGb" type="number" min="1" value="32"></div>
+      <div><label for="durationH">Duration (hours)</label><input id="durationH" type="number" min="1" value="3"></div>
+      <div><label for="inputGb">Input data (GB)</label><input id="inputGb" type="number" min="0" step="0.1" value="20"></div>
+      <div><label for="outputGb">Output data (GB)</label><input id="outputGb" type="number" min="0" step="0.1" value="2"></div>
+      <div><label for="arrivalHour">Arrival hour (0–23 UTC)</label><input id="arrivalHour" type="number" min="0" max="23" value="10"></div>
+      <div><label for="deadlineWindowH">Extra hours allowed after run</label><input id="deadlineWindowH" type="number" min="0" value="24"></div>
+      <div><label for="home">Data home region</label><select id="home"></select></div>
+      <div><label for="allowed">Allowed regions (comma list or all)</label><input id="allowed" value="all"></div>
+      <div><label for="securityLevel">Security level (1–3)</label><input id="securityLevel" type="number" min="1" max="3" value="1"></div>
+      <div><label for="priority">Priority (1–5)</label><input id="priority" type="number" min="1" max="5" value="3"></div>
+      <div><label for="maxCost">Maximum cost (USD)</label><input id="maxCost" type="number" min="0" step="0.01" value="50"></div>
+      <div><label for="maxLatencyMs">Maximum transfer latency (ms)</label><input id="maxLatencyMs" type="number" min="0" value="250"></div>
+    </div>
+    <div class="actions"><button class="primary" id="go">Evaluate scheduling options</button><span class="muted">Results are calculated by the existing scheduler API.</span></div>
+  </div>
+  <div id="schedOut"></div>
+</section>
+
+<section id="compare">
+  <div class="section-head"><div><h2>Scheduling strategy comparison</h2><p class="sub">Compare Conventional, CarbonOnly and MultiImpact using the existing experiment API.</p></div></div>
+  <div class="banner">The workload is simulated. Environmental factors come from the configured data source. Unavailable pollutant metrics are shown as dashes. Interpret totals alongside scheduled-job counts.</div>
+  <div class="panel">
+    <div class="grid" style="max-width:520px">
+      <div><label for="cj">Jobs per run</label><input id="cj" type="number" min="1" value="100"></div>
+      <div><label for="cs">Seeds</label><input id="cs" type="number" min="1" value="10"></div>
+    </div>
+    <div class="actions"><button class="primary" id="cgo">Run strategy comparison</button></div>
+  </div>
+  <div id="cmpOut"></div>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f = (x,d=2) => x===null || x===undefined || x==='' || !Number.isFinite(Number(x)) ? '—' : Number(x).toLocaleString(undefined,{maximumFractionDigits:d});
+const showError = (el,msg) => { el.innerHTML = `<div class="error">${esc(msg)}</div>`; };
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('nav button,section').forEach(e=>e.classList.remove('on'));
+  b.classList.add('on');$(b.dataset.t).classList.add('on');
+}));
+function avg(rows,key){
+  const vals=(rows||[]).map(x=>x?.[key]).filter(v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v)));
+  return vals.length?vals.reduce((a,b)=>a+Number(b),0)/vals.length:null;
+}
+async function loadRegions(){
+  const box=$('regTable');
+  try{
+    const res=await fetch('/api/regions');
+    const r=await res.json();
+    if(!res.ok)throw new Error(r.error||'Could not load regions');
+    const classes=[...new Set(r.map(x=>x.envDataClass).filter(Boolean))];
+    const active=[...new Set(r.flatMap(x=>x.activePollutants||[]))];
+    const classText=classes.join(', ')||'Not specified';
+    $('regBanner').className='banner'+(classes.some(x=>String(x).includes('SYNTHETIC'))?' warn':'');
+    $('regBanner').innerHTML=`Environmental data class: <b>${esc(classText)}</b>. `+
+      (classes.some(x=>String(x).includes('SYNTHETIC'))?
+      'Synthetic values are illustrative and intended for algorithm testing, not measured facility emissions.':
+      `Active pollutant dimensions: <b>${esc(active.join(', ')||'None reported')}</b>. Missing factors are unavailable, not zero.`);
+    $('regionCount').textContent=`${r.length} regions`;
+    $('kRegions').textContent=f(r.length,0);
+    $('kPollutants').textContent=f(active.length,0);
+    $('kDataClass').textContent=classes.length===1?classes[0]:`${classes.length} classes`;
+    $('kCapacity').textContent=f(r.reduce((s,x)=>s+Number(x.vcpu||0),0),0);
+    const p=(region,key,name,d)=>`<td class="num">${active.includes(name)?f(avg(region.day||[],key),d):'—'}</td>`;
+    box.innerHTML='<table><thead><tr><th>Region</th><th>Name</th><th>Zone</th><th class="num">Clearance</th><th class="num">vCPU capacity</th><th class="num">Price / vCPU-h</th><th class="num">PUE</th><th class="num">CO₂ g/kWh</th><th class="num">SO₂</th><th class="num">NOₓ</th><th class="num">PM₂.₅</th><th>Data class</th></tr></thead><tbody>'+
+      r.map(x=>`<tr><td><b>${esc(x.id)}</b></td><td>${esc(x.name)}</td><td>${esc(x.zone)}</td><td class="num">${f(x.clearance,0)}</td><td class="num">${f(x.vcpu,0)}</td><td class="num">${f(x.price,4)}</td><td class="num">${f(x.pue)}</td>`+
+      p(x,'co2','CO2',1)+p(x,'so2','SO2',3)+p(x,'nox','NOX',3)+p(x,'pm25','PM2.5',4)+`<td><span class="tag">${esc(x.envDataClass)}</span></td></tr>`).join('')+'</tbody></table>';
+    $('home').innerHTML=r.map(x=>`<option value="${esc(x.id)}">${esc(x.id)} — ${esc(x.name)}</option>`).join('');
+  }catch(e){showError(box,e.message);$('regBanner').textContent='Regional data could not be loaded.';}
+}
+function decisionCard(name,d){
+  const best=name==='MultiImpact';
+  let body='';
+  if(d.status!=='SCHEDULED') body=`<div class="error">${esc(d.status||'Not scheduled')}</div>`;
+  else body=`<span class="tag ${best?'good':''}">${esc(d.action)}</span>
+    <div class="decision">${esc(d.region)}</div>
+    <div class="muted">Start slot ${f(d.start,0)} → completion slot ${f(d.completion,0)}</div>
+    <div class="metrics">
+      <div class="metric"><span>CO₂ emissions</span><b>${f(d.co2)} g</b></div>
+      <div class="metric"><span>SO₂ emissions</span><b>${f(d.so2,3)} g</b></div>
+      <div class="metric"><span>NOₓ emissions</span><b>${f(d.nox,3)} g</b></div>
+      <div class="metric"><span>PM₂.₅ emissions</span><b>${f(d.pm25,4)} g</b></div>
+      <div class="metric"><span>Estimated cost</span><b>$${f(d.cost)}</b></div>
+      <div class="metric"><span>Transfer volume</span><b>${f(d.transferGb)} GB</b></div>
+    </div>`;
+  return `<article class="result-card ${best?'best':''}"><h3>${esc(name)} ${best?'<span class="tag good">Multi-impact strategy</span>':''}</h3>${body}<div class="why">${esc(d.explanation||'No explanation supplied.')}</div></article>`;
+}
+$('go').addEventListener('click',async()=>{
+  const btn=$('go'),out=$('schedOut');
+  const ids=['name','vcpu','memGb','durationH','inputGb','outputGb','arrivalHour','deadlineWindowH','home','allowed','securityLevel','priority','maxCost','maxLatencyMs'];
+  const body=new URLSearchParams();ids.forEach(i=>body.set(i,$(i).value));
+  btn.disabled=true;out.innerHTML='<div class="loading">Evaluating feasible scheduling candidates…</div>';
+  try{
+    const res=await fetch('/api/schedule',{method:'POST',body});
+    const j=await res.json();if(!res.ok)throw new Error(j.error||'Scheduling request failed');
+    let h=`<div class="section-head"><div><h2>Scheduling decisions</h2><p class="sub">${esc($('name').value)} · ${f(j.feasibleCount,0)} feasible candidates out of ${f(j.totalCandidates,0)}</p></div></div>`;
+    h+='<div class="cards">'+Object.entries(j.decisions||{}).map(([n,d])=>decisionCard(n,d)).join('')+'</div>';
+    h+=`<div class="panel"><h3>Feasible candidate alternatives</h3><p class="sub">Candidates returned by the scheduler, ordered by score where applicable.</p>`;
+    h+='<div class="table-wrap"><table><thead><tr><th>Action</th><th>Region</th><th class="num">Start</th><th class="num">Completion</th><th class="num">CO₂ g</th><th class="num">SO₂ g</th><th class="num">NOₓ g</th><th class="num">PM₂.₅ g</th><th class="num">Cost $</th><th class="num">Score</th></tr></thead><tbody>'+
+      (j.topCandidates||[]).map(c=>`<tr><td><span class="tag">${esc(c.action)}</span></td><td>${esc(c.region)}</td><td class="num">${f(c.start,0)}</td><td class="num">${f(c.completion,0)}</td><td class="num">${f(c.co2)}</td><td class="num">${f(c.so2,3)}</td><td class="num">${f(c.nox,3)}</td><td class="num">${f(c.pm25,4)}</td><td class="num">${f(c.cost)}</td><td class="num">${f(c.score,4)}</td></tr>`).join('')+'</tbody></table></div></div>';
+    const rejected=Object.entries(j.rejected||{});
+    if(rejected.length)h+='<div class="panel"><h3>Rejected alternatives</h3><div class="table-wrap"><table><thead><tr><th>Constraint / region</th><th class="num">Count</th></tr></thead><tbody>'+rejected.map(([k,v])=>`<tr><td>${esc(k)}</td><td class="num">${f(v,0)}</td></tr>`).join('')+'</tbody></table></div></div>';
+    out.innerHTML=h;
+  }catch(e){showError(out,e.message);}finally{btn.disabled=false;}
+});
+$('cgo').addEventListener('click',async()=>{
+  const btn=$('cgo'),out=$('cmpOut');btn.disabled=true;out.innerHTML='<div class="loading">Running strategy experiments…</div>';
+  try{
+    const res=await fetch(`/api/compare?jobs=${encodeURIComponent($('cj').value)}&seeds=${encodeURIComponent($('cs').value)}`);
+    const j=await res.json();if(!res.ok)throw new Error(j.error||'Comparison failed');
+    const rows=[['co2_g','CO₂ emissions (g)'],['so2_g','SO₂ emissions (g)'],['nox_g','NOₓ emissions (g)'],['pm25_g','PM₂.₅ emissions (g)'],['cost_usd','Cost (USD)'],['mean_completion_h','Mean completion (h)'],['scheduled_jobs','Scheduled jobs'],['infeasible_jobs','Infeasible jobs'],['n_wait','WAIT decisions'],['n_transfer','TRANSFER decisions']];
+    const strategies=Object.keys(j.means||{});
+    let h=`<div class="banner">Data class: <b>${esc(j.dataClass)}</b> · ${f(j.jobs,0)} jobs × ${f(j.seeds,0)} seeds. Values are reported means over seeds. Compare emissions and cost alongside scheduled-job counts.</div>`;
+    h+='<div class="panel"><h3>Strategy performance</h3><div class="table-wrap"><table><thead><tr><th>Metric</th>'+strategies.map(s=>`<th class="num">${esc(s)}</th>`).join('')+'</tr></thead><tbody>'+
+      rows.map(([k,label])=>`<tr><td>${label}</td>`+strategies.map(s=>`<td class="num">${f(j.means[s]?.[k])}</td>`).join('')+'</tr>').join('')+'</tbody></table></div></div>';
+    h+='<div class="panel"><h3>MultiImpact vs CarbonOnly · paired comparison</h3><div class="table-wrap"><table><thead><tr><th>Metric</th><th class="num">Difference (%)</th><th class="num">p-value</th></tr></thead><tbody>'+
+      Object.entries(j.multiVsCarbonOnly||{}).map(([k,v])=>`<tr><td>${esc(k)}</td><td class="num">${v.pctDiff>0?'+':''}${f(v.pctDiff)}%</td><td class="num">${v.p===null?'—':f(v.p,4)}</td></tr>`).join('')+'</tbody></table></div>'+
+      '<p class="small-note">Negative difference means MultiImpact is lower than CarbonOnly for that metric. With few seeds, treat p-values as indicative rather than conclusive.</p></div>';
+    out.innerHTML=h;
+  }catch(e){showError(out,e.message);}finally{btn.disabled=false;}
+});
+loadRegions();
+</script>
+</body>
+</html>

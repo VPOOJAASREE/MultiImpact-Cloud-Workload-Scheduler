@@ -1,0 +1,12 @@
+item,url
+EMEP/EEA Tier 1 factors (via CCAC-SEI guide),https://www.ccacoalition.org/sites/default/files/resources/files/CH3.1_CCAC-SEI%20Guide%20for%20Emission%20Assessment_2.pdf
+US mix and CO2 reference,https://19january2025snapshot.epa.gov/system/files/documents/2025-01/egrid2023_summary_tables_rev1.pdf
+India and Japan mix,https://ember-energy.org/latest-insights/global-electricity-review-2024/major-countries-and-regions/
+Germany mix,https://www.destatis.de/EN/Themes/Economic-Sectors-Enterprises/Energy/Production/Tables/gross-electricity-production.html
+Germany CO2 reference,https://openumwelt.de/server/api/core/bitstreams/e17f67b6-2013-49f4-92ec-697cde15cc40/content
+Singapore mix,https://www.ema.gov.sg/singapore-energy-statistics/Ch02/index2%5Cpar%5Cpar
+Singapore CO2 reference (secondary),https://greencalculus.com/factors/grid-electricity-carbon-intensity-factors/
+India SO2,https://gaftp.epa.gov/AIR/nei/ei_conference/EI20/session5/mmittal.pdf
+India NOx (secondary citation),https://www.researchgate.net/publication/252068275_Estimation_of_Green_House_Gas_Emission_from_Indian_Coal_Based_Thermal_Power_Plant
+India PM2.5/SO2 ratio,https://www.teriin.org/sites/default/files/files/ap-Chapter4.pdf
+Japan SOx NOx,https://www.kepco.co.jp/english/corporate/list/report/pdf/promotion.pdf

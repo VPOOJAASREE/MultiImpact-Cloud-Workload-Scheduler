@@ -1,0 +1,4 @@
+country_code,pollutant,value,unit,data_year,generation_scope,data_status,validation_result,source,notes
+IND,SO2,5.51,g/kWh,2022,coal_and_lignite,modelled_research_estimate,PASS_SOURCE_TABLE_TRANSCRIPTION,ACP_2026_Table_S3,"Coal-fired generation only; research inventory factor, not whole-grid factor"
+IND,NOx_as_NO2,4.07,g/kWh,2022,coal_and_lignite,modelled_research_estimate,PASS_SOURCE_TABLE_TRANSCRIPTION,ACP_2026_Table_S3,Reported as NO2; coal-fired generation only
+IND,PM2.5,0.68,g/kWh,2022,coal_and_lignite,modelled_research_estimate,PASS_SOURCE_TABLE_TRANSCRIPTION,ACP_2026_Table_S3,Coal-fired generation only; 90% PM2.5 removal assumed in study

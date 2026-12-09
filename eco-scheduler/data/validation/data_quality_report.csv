@@ -1,0 +1,21 @@
+region_id,pollutant,value_g_per_kwh,data_status,validation_result,issue
+ap-south-1,CO2,727.000000,OFFICIAL,PASS_SCHEMA_AND_PROVENANCE,"Value present with source, year and unit; review boundary comparability before cross-region claims."
+ap-south-1,SO2,,MISSING,MISSING_VALUE,No verified comparable factor; blank is not zero.
+ap-south-1,NOX,,MISSING,MISSING_VALUE,No verified comparable factor; blank is not zero.
+ap-south-1,PM2.5,,MISSING,MISSING_VALUE,No verified comparable factor; blank is not zero.
+ap-southeast-1,CO2,400.907,OFFICIAL,PASS_SCHEMA_AND_PROVENANCE,"Value present with source, year and unit; review boundary comparability before cross-region claims."
+ap-southeast-1,SO2,,MISSING,MISSING_VALUE,No verified comparable factor; blank is not zero.
+ap-southeast-1,NOX,,MISSING,MISSING_VALUE,No verified comparable factor; blank is not zero.
+ap-southeast-1,PM2.5,,MISSING,MISSING_VALUE,No verified comparable factor; blank is not zero.
+ap-northeast-1,CO2,450.00000000,OFFICIAL,PASS_SCHEMA_AND_PROVENANCE,"Value present with source, year and unit; review boundary comparability before cross-region claims."
+ap-northeast-1,SO2,,MISSING,MISSING_VALUE,No verified comparable factor; blank is not zero.
+ap-northeast-1,NOX,,MISSING,MISSING_VALUE,No verified comparable factor; blank is not zero.
+ap-northeast-1,PM2.5,,MISSING,MISSING_VALUE,No verified comparable factor; blank is not zero.
+eu-central-1,CO2,374.71340129,OFFICIAL,PASS_SCHEMA_AND_PROVENANCE,"Value present with source, year and unit; review boundary comparability before cross-region claims."
+eu-central-1,SO2,0.19628032,OFFICIAL,PASS_SCHEMA_AND_PROVENANCE,"Value present with source, year and unit; review boundary comparability before cross-region claims."
+eu-central-1,NOX,,MISSING,MISSING_VALUE,No verified comparable factor; blank is not zero.
+eu-central-1,PM2.5,,MISSING,MISSING_VALUE,No verified comparable factor; blank is not zero.
+us-east-1,CO2,269.17033061,OFFICIAL,PASS_SCHEMA_AND_PROVENANCE,"Value present with source, year and unit; review boundary comparability before cross-region claims."
+us-east-1,SO2,0.06894604,OFFICIAL,PASS_SCHEMA_AND_PROVENANCE,"Value present with source, year and unit; review boundary comparability before cross-region claims."
+us-east-1,NOX,0.12791305,OFFICIAL,PASS_SCHEMA_AND_PROVENANCE,"Value present with source, year and unit; review boundary comparability before cross-region claims."
+us-east-1,PM2.5,0.02236210,OFFICIAL,PASS_SCHEMA_AND_PROVENANCE,"Value present with source, year and unit; review boundary comparability before cross-region claims."

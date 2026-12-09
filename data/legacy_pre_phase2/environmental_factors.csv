@@ -1,0 +1,21 @@
+region,pollutant,g_per_kwh,mix_year,data_class,mix_source
+us-east-1,co2,260.74380,2023,MODELED,EPA eGRID2023 rev1 SRVC (generic fuel factors)
+us-east-1,so2,0.06850,2023,SOURCED,EPA eGRID2023 rev1 SRVC
+us-east-1,nox,0.13610,2023,SOURCED,EPA eGRID2023 rev1 SRVC (rounded)
+us-east-1,pm25,0.00607,2023,MODELED,EPA eGRID2023 rev1 SRVC (generic fuel factors)
+ap-south-1,co2,747.34800,2023,MODELED,Ember GER 2024 coal; gas share ASSUMED (generic fuel factors)
+ap-south-1,so2,6.03000,2023,MODELED,Mittal et al. coal 8.04 g/kWh (2009-10) x coal share
+ap-south-1,nox,1.67250,2023,MODELED,Coal 2.23 g/kWh cited value x coal share
+ap-south-1,pm25,0.25398,2023,MODELED,SO2 factor x TERI 2016 PM2.5/SO2 ratio x coal share
+ap-southeast-1,co2,379.68480,2024,MODELED,EMA (generic fuel factors)
+ap-southeast-1,so2,0.00190,2024,MODELED,EMA (generic fuel factors)
+ap-southeast-1,nox,0.60235,2024,MODELED,EMA (generic fuel factors)
+ap-southeast-1,pm25,0.00602,2024,MODELED,EMA (generic fuel factors)
+ap-northeast-1,co2,447.85360,2023,MODELED,Ember GER 2024 (generic fuel factors)
+ap-northeast-1,so2,0.13000,2023,MODELED,KEPCO report: Japan thermal SOx 0.2 x thermal share
+ap-northeast-1,nox,0.13000,2023,MODELED,KEPCO report: Japan thermal NOx 0.2 x thermal share
+ap-northeast-1,pm25,0.01299,2023,MODELED,Ember GER 2024 (generic fuel factors)
+eu-central-1,co2,305.00300,2023,MODELED,Destatis/AGEB (generic fuel factors)
+eu-central-1,so2,3.45450,2023,MODELED,Destatis/AGEB (generic fuel factors)
+eu-central-1,nox,0.67030,2023,MODELED,Destatis/AGEB (generic fuel factors)
+eu-central-1,pm25,0.00892,2023,MODELED,Destatis/AGEB (generic fuel factors)

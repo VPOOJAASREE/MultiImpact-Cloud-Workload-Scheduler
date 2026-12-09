@@ -1,0 +1,13 @@
+strategy,metric,mean,ci95_half_width
+Conventional,co2_g,20950.397098,724.450968
+Conventional,so2_g,99.909599,5.144948
+Conventional,nox_g,32.241807,1.472079
+Conventional,pm25_g,2.666072,0.211988
+CarbonOnly,co2_g,19261.575415,656.505838
+CarbonOnly,so2_g,86.477989,4.795628
+CarbonOnly,nox_g,27.832861,1.299417
+CarbonOnly,pm25_g,1.710205,0.148887
+MultiImpact,co2_g,19962.954338,694.259062
+MultiImpact,so2_g,64.743808,3.678192
+MultiImpact,nox_g,25.838645,1.217117
+MultiImpact,pm25_g,1.673688,0.144517

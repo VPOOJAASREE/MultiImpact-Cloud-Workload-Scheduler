@@ -1,0 +1,8 @@
+region,modeled_co2,reference_co2,difference_pct
+us-east-1,260.7,267.7,-2.6
+ap-southeast-1,379.7,404,-6.0
+eu-central-1,305.0,386,-21.0
+
+us-east-1 pollutant,modeled,EPA_eGRID,ratio
+so2,0.862,0.0685,12.6
+nox,0.469,0.1361,3.4

@@ -1,0 +1,21 @@
+# Java build files
+target/
+out/
+*.class
+
+# IDE settings
+.idea/
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Archives
+*.zip
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp

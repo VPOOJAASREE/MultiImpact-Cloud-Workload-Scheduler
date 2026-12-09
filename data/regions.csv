@@ -1,0 +1,6 @@
+id,name,zone,clearance,vcpu_capacity,mem_capacity_gb,price_per_vcpu_hour,egress_per_gb,pue,utc_offset,data_class,note
+ap-south-1,AWS Asia Pacific (Mumbai),IN,2,120,480,0.0432,0.086,1.40,5.5,ILLUSTRATIVE,Placeholder values - replace with AWS Price List API data
+ap-southeast-1,AWS Asia Pacific (Singapore),SG,3,120,480,0.0576,0.090,1.30,8,ILLUSTRATIVE,Placeholder values - replace with AWS Price List API data
+ap-northeast-1,AWS Asia Pacific (Tokyo),JP,3,120,480,0.0592,0.090,1.25,9,ILLUSTRATIVE,Placeholder values - replace with AWS Price List API data
+eu-central-1,AWS Europe (Frankfurt),EU,3,120,480,0.0552,0.020,1.20,1,ILLUSTRATIVE,Placeholder values - replace with AWS Price List API data
+us-east-1,AWS US East (N. Virginia),US,2,120,480,0.0480,0.020,1.25,-5,ILLUSTRATIVE,Placeholder values - replace with AWS Price List API data
