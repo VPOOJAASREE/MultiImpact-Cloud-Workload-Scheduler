@@ -1,7 +1,7 @@
 
 # 🌱 Eco-Scheduler
 
-### A Multi-Dimensional Environmental Optimization Framework for Adaptive Workload Orchestration in Geo-Distributed Computing Environments
+### A Multi-Dimensional Environmental Optimization Framework for Adaptive Workload Orchestration in Geo-Distributed Cloud Environments
 
 <p align="center">
   <b>🌍 Sustainable Cloud Computing | Intelligent Scheduling | Multi-Pollutant Optimization</b>
@@ -9,56 +9,82 @@
 
 ---
 
-## 🌍 Overview
+## 🌍 1. Project Overview
 
-Cloud computing is growing rapidly, increasing the demand for computational resources and energy consumption. Traditional cloud workload scheduling primarily focuses on execution time, resource utilization, cost, and performance. Some modern approaches also consider carbon emissions.
+Cloud computing is growing rapidly, increasing the demand for computational resources and electricity consumption.
+
+Traditional cloud workload scheduling primarily focuses on execution time, resource utilization, operational cost and performance. Some modern approaches also consider carbon emissions.
 
 However, environmental sustainability extends beyond carbon dioxide (CO₂).
 
-**Eco-Scheduler** explores a multi-dimensional environmental optimization framework that evaluates cloud workload scheduling decisions using multiple environmental indicators:
+**Eco-Scheduler** is a Java-based research prototype and discrete-time simulation framework that explores multi-dimensional environmental optimization for adaptive workload scheduling across geographically distributed computing environments.
+
+The framework considers four environmental indicators:
 
 - CO₂ – Carbon Dioxide
 - SO₂ – Sulphur Dioxide
 - NOx – Nitrogen Oxides
 - PM2.5 – Fine Particulate Matter
 
-The framework aims to balance environmental impact with operational requirements such as execution deadlines, latency, cost, and workload constraints.
+It compares three scheduling strategies:
+
+1. Conventional Scheduling
+2. CarbonOnly Scheduling
+3. MultiImpact Scheduling
+
+The objective is to investigate how multiple environmental indicators can influence workload scheduling decisions while considering operational constraints such as deadlines, execution time, network availability and transfer overhead.
 
 ---
 
-## 🎯 Problem Statement
+## 🎯 2. Problem Statement
 
-Existing cloud workload scheduling approaches commonly prioritize computational performance, resource utilization, and operational cost.
+Existing cloud workload scheduling approaches commonly prioritize computational performance, resource utilization and operational cost.
 
-Although carbon-aware scheduling has introduced environmental considerations, optimizing carbon emissions alone may not adequately represent the broader environmental impact of electricity generation and computing infrastructure.
+Carbon-aware scheduling introduces environmental considerations by using carbon intensity to influence workload execution and placement.
 
-Therefore, Eco-Scheduler investigates a scheduling framework that:
+However, optimizing CO₂ alone may not adequately represent other electricity-related environmental impacts.
 
-1. Considers multiple environmental indicators.
-2. Evaluates workloads across different scheduling alternatives.
-3. Balances environmental objectives with operational constraints.
-4. Supports environmentally informed workload placement.
-5. Provides comparative experimental evaluation.
+Different geographical regions and electricity-generation sources can have different pollutant emission characteristics.
+
+Therefore, Eco-Scheduler investigates a framework that:
+
+- Considers multiple environmental indicators.
+- Evaluates workload placement across geographical regions.
+- Incorporates execution and transfer energy.
+- Considers deadline, capacity, network and security constraints.
+- Compares environmental and operational outcomes across scheduling strategies.
 
 ---
 
-## 💡 Proposed Solution
+## 💡 3. Proposed Solution
 
-Eco-Scheduler introduces a multi-impact scheduling approach that evaluates environmental and operational information before making workload scheduling decisions.
+Eco-Scheduler uses a discrete-time scheduling simulator to evaluate workload execution alternatives.
 
-The framework compares three scheduling strategies:
+For each workload, the scheduling engine generates feasible candidates and evaluates them using the configured scheduling strategy.
+
+### Scheduling Strategies
 
 | Strategy | Description |
 |---|---|
-| Conventional Scheduler | Baseline workload scheduling |
-| CarbonOnly Scheduler | Scheduling primarily based on carbon emissions |
-| MultiImpact Scheduler | Proposed multi-environmental-impact approach |
+| Conventional | Baseline non-environmental scheduling policy |
+| CarbonOnly | Scheduling based on CO₂ optimization |
+| MultiImpact | Scheduling using multiple environmental and operational indicators |
+
+### Scheduling Actions
+
+| Action | Description |
+|---|---|
+| RUN | Execute a workload in an eligible region and current time slot |
+| WAIT | Schedule execution in a later feasible time slot |
+| TRANSFER | Move workload input data or workload state to another eligible region before execution |
+
+These are simulated scheduling actions, not actual cloud-provider workload migrations.
 
 ---
 
-## ✨ Key Features
+## ✨ 4. Key Features
 
-### 🌿 1. Multi-Pollutant Environmental Evaluation
+### 🌿 Multi-Pollutant Environmental Evaluation
 
 Evaluates four environmental indicators:
 
@@ -67,181 +93,322 @@ Evaluates four environmental indicators:
 - NOx emissions
 - PM2.5 emissions
 
-### ⚙️ 2. Adaptive Workload Scheduling
+### ⚙️ Adaptive Workload Scheduling
 
-The project design considers the following scheduling actions:
+Generates and evaluates different workload placement and execution alternatives.
 
-| Action | Purpose |
+### 🌐 Geo-Distributed Region Modeling
+
+The simulator uses five configured geographical region labels:
+
+| Region | Cloud Region Label |
 |---|---|
-| RUN | Execute the workload |
-| WAIT | Delay execution for a potentially better opportunity |
-| TRANSFER | Transfer workload or data to another suitable region |
-| MIGRATE | Relocate workload execution to another region |
+| Mumbai | ap-south-1 |
+| Singapore | ap-southeast-1 |
+| Tokyo | ap-northeast-1 |
+| Frankfurt | eu-central-1 |
+| N. Virginia | us-east-1 |
 
-*Action availability depends on the implemented scheduling module and validated test scenarios.*
+These are simulated regional labels, not measurements from actual cloud-provider data centers.
 
-### 📊 3. Comparative Evaluation
+### ⏱️ Operational Constraint Handling
 
-Compares Conventional, CarbonOnly, and MultiImpact scheduling strategies using environmental and operational metrics.
-
-### 🌐 4. Geo-Distributed Environmental Awareness
-
-Explores how environmental conditions across geographical regions can influence workload placement decisions.
-
-### ⏱️ 5. Operational Constraint Consideration
-
-Considers factors such as:
+Considers:
 
 - Execution deadlines
-- Average delay
-- Network transfer overhead
-- Operational cost
-- Environmental impact
+- Resource capacity
+- Network bandwidth
+- Network latency
+- Security requirements
+- Data-location restrictions
+- Transfer overhead
+
+### 📊 Comparative Performance Evaluation
+
+Compares Conventional, CarbonOnly and MultiImpact strategies under a shared simulation framework.
+
+### 🔬 Experimental Analysis
+
+Supports scenario-based experiments involving:
+
+- Deadline tightness
+- Network bandwidth
+- Input-data size
+- Forecast uncertainty
+- Transfer-energy intensity
+- Pollutant ablation
+- Normalization methods
+- Environmental-weight sensitivity
 
 ---
 
-## 🏗️ System Architecture
-
-The framework follows a modular workflow.
+## 🏗️ 5. System Architecture
 
 ```mermaid
 flowchart TD
-    A["Workload Input"] --> B["Environmental Dataset"]
-    B --> C["Data Validation and Processing"]
-    A --> D["Workload Information"]
-    C --> E["Environmental Factor Evaluation"]
-    D --> F["Scheduling Engine"]
-    E --> F
-    F --> G["Conventional Scheduler"]
-    F --> H["CarbonOnly Scheduler"]
-    F --> I["MultiImpact Scheduler"]
-    G --> J["Performance Evaluation"]
-    H --> J
-    I --> J
-    J --> K["Environmental Comparison"]
-    J --> L["Operational Metrics"]
-    K --> M["Results and Visualization"]
-    L --> M
+    A["Workload Generation"] --> B["Environmental Data"]
+    A --> C["Workload Parameters"]
+    B --> D["Environmental Data Processing"]
+    C --> E["Candidate Generation"]
+    D --> F["Emission and Energy Model"]
+    E --> G["Feasibility Checking"]
+    F --> H["Scheduling Engine"]
+    G --> H
+    H --> I["Conventional Scheduler"]
+    H --> J["CarbonOnly Scheduler"]
+    H --> K["MultiImpact Scheduler"]
+    I --> L["Simulation Engine"]
+    J --> L
+    K --> L
+    L --> M["Environmental Metrics"]
+    L --> N["Operational Metrics"]
+    M --> O["Comparative Analysis"]
+    N --> O
+    O --> P["Dashboard and Results"]
 ```
 
-### Workflow Explanation
+### Architecture Components
 
-1. Workload Input – Provides workload information and execution requirements.
-2. Environmental Dataset – Supplies environmental emission factors.
-3. Data Validation – Checks data coverage, units, missing values, and source information.
-4. Environmental Evaluation – Processes environmental indicators.
-5. Scheduling Engine – Evaluates scheduling alternatives.
-6. Comparative Scheduling – Executes the supported scheduling strategies.
-7. Performance Evaluation – Calculates environmental and operational outcomes.
-8. Visualization – Presents comparative experimental results.
+| Component | Responsibility |
+|---|---|
+| Model | Workloads, regions, network, emissions and actions |
+| Environmental Data | Environmental-factor loading and processing |
+| Energy Model | Execution and transfer energy estimation |
+| Core Scheduling | Candidate generation, feasibility, scoring and strategies |
+| Simulation | Workload generation, execution and experiments |
+| Web Dashboard | Regional overview, scheduling and comparison |
+| Results | Run-level and aggregated experimental outputs |
 
 ---
 
-## 🧪 Environmental Dataset
+## 🧪 6. Environmental Dataset
 
-Eco-Scheduler uses a hybrid environmental dataset containing sourced environmental information and synthetic illustrative values for experimental testing.
+Eco-Scheduler uses two distinct environmental data paths.
 
-### Investigated Data Sources
+### A. Master Environmental Dataset
+
+The master dataset contains 20 expected region-pollutant records:
+
+- 5 geographical region labels.
+- 4 environmental indicators.
+- 9 populated records.
+- 11 missing records.
+
+Missing values are retained as unavailable rather than being treated as zero emissions.
+
+CO₂ is the only pollutant with complete coverage across all five configured region labels in the audited master dataset.
+
+### B. Hybrid Environmental Dataset
+
+A separate hybrid dataset is used for four-indicator algorithm testing.
+
+It contains:
+
+- 9 sourced environmental records.
+- 11 illustrative synthetic values.
+- Four environmental indicators.
+
+Synthetic values are explicitly identified as synthetic and are used for algorithm testing.
+
+### Investigated Environmental Sources
 
 | Dataset | Purpose |
 |---|---|
 | eGRID 2023 | US electricity-grid environmental information |
 | eGRID PM emissions | Power-sector particulate emissions |
-| German electricity-mix emission factors | Electricity-related pollutant emission factors |
+| German electricity-mix emission factors | Electricity-related pollutant factors |
 | IGES grid emission factors | Grid emission-factor information |
 
-### Processed Environmental Files
+### Processed Files
 
 - `environmental_factors.csv`
 - `environmental_sources.csv`
 - `environmental_factors_hybrid.csv`
 
-### Data Integrity
-
-The project distinguishes between:
-
-- Sourced environmental values.
-- Synthetic illustrative values.
-- Missing environmental information.
-
-Missing values are not automatically interpreted as zero emissions.
-
-**Research transparency:** Synthetic values are used for experimental testing and must not be interpreted as actual measured regional emissions.
+**Data integrity:** The environmental factors are geographic grid proxies, not direct AWS data-center measurements. Annual emission factors repeated across simulation slots should not be interpreted as hourly forecasts.
 
 ---
 
-## 📈 Experimental Evaluation
+## ⚙️ 7. Energy and Emission Model
 
-The framework evaluates three scheduling strategies:
+The simulator estimates environmental emissions using modeled execution energy, transfer energy and environmental emission factors.
 
-1. Conventional
-2. CarbonOnly
-3. MultiImpact
+The conceptual emission calculation is:
 
-### Environmental Metrics
+```text
+Estimated Emissions =
+Execution Energy × Regional Emission Factor
++
+Transfer Energy × Applicable Transfer Emission Factor
+```
 
-| Metric | Unit |
+The model considers:
+
+- Workload execution energy.
+- Data transfer energy.
+- Regional pollutant emission factors.
+- Environmental optimization weights.
+
+The environmental factors in the hybrid dataset are expressed in g/kWh.
+
+The resulting emission values are modeled estimates rather than direct measurements.
+
+---
+
+## 📈 8. Experimental Results
+
+Eco-Scheduler compares three scheduling strategies using a shared simulation environment.
+
+### Experiment A: Dashboard Comparison
+
+**Configuration:**
+
+| Parameter | Configuration |
 |---|---|
-| CO₂ | kg |
-| SO₂ | g |
-| NOx | g |
-| PM2.5 | g |
+| Workloads | 100 generated jobs per run |
+| Random seeds | 10 |
+| Scheduling strategies | 3 |
+| Environmental dataset | HYBRID |
+| Environmental indicators | CO₂, SO₂, NOx, PM2.5 |
+| Evaluation | Dashboard strategy comparison |
 
-### Operational Metrics
+### Actual Displayed Dashboard Results
 
-| Metric | Description |
+The following are the displayed mean environmental totals from the recorded dashboard comparison.
+
+| Environmental Metric | Conventional | CarbonOnly | MultiImpact |
+|---|---:|---:|---:|
+| CO₂ (g) | 10,791.97 | 10,252.50 | 10,427.15 |
+| SO₂ (g) | 13.19 | 9.73 | 9.04 |
+| NOx (g) | 15.16 | 12.47 | 12.19 |
+| PM2.5 (g) | 1.71 | 1.41 | 1.32 |
+
+### Environmental Comparison
+
+The following percentages are calculated relative to the Conventional strategy.
+
+| Metric | MultiImpact improvement |
+|---|---:|
+| CO₂ | 3.38% lower |
+| SO₂ | 31.46% lower |
+| NOx | 19.59% lower |
+| PM2.5 | 22.81% lower |
+
+### MultiImpact vs CarbonOnly
+
+| Metric | MultiImpact comparison |
 |---|---|
-| Cost | Estimated workload execution cost |
-| Deadline Misses | Workloads that fail to meet deadlines |
-| Average Delay | Average execution delay |
-| Transfers | Number of workload or data transfers |
-| Execution Performance | Scheduling and workload outcomes |
+| CO₂ | 1.70% higher |
+| SO₂ | 7.09% lower |
+| NOx | 2.25% lower |
+| PM2.5 | 6.38% lower |
 
-### Evaluation Objective
+### Interpretation
 
-The experimental evaluation investigates whether multi-dimensional environmental consideration can improve estimated environmental outcomes while maintaining acceptable operational performance.
+The dashboard comparison demonstrates that MultiImpact does not produce a uniform improvement across all environmental indicators.
 
-Results must be interpreted within the assumptions, data coverage, and constraints of the simulation environment.
+Compared with CarbonOnly:
 
----
+- MultiImpact has a slightly higher modeled CO₂ total.
+- It produces lower modeled SO₂ emissions.
+- It produces lower modeled NOx emissions.
+- It produces lower modeled PM2.5 emissions.
 
-## 🧠 Research Contributions
+The displayed comparison also reports higher cost and mean completion time for MultiImpact than CarbonOnly.
 
-### 1. Multi-Dimensional Environmental Assessment
-
-Expands environmental evaluation beyond carbon-only optimization by considering SO₂, NOx, and PM2.5 alongside CO₂.
-
-### 2. Environmentally Informed Scheduling
-
-Investigates how environmental information can influence workload scheduling and placement decisions.
-
-### 3. Operationally Constrained Optimization
-
-Considers environmental objectives together with deadlines, cost, latency, and transfer overhead.
-
-### 4. Comparative Experimental Framework
-
-Evaluates conventional, carbon-only, and multi-impact scheduling strategies under a common simulation methodology.
+**Research observation:** These results illustrate the trade-off between different environmental objectives and operational performance. They do not establish that MultiImpact is universally superior.
 
 ---
 
-## 🛠️ Technology Stack
+## 🔬 9. Stage 5 Batch Experiment
 
-| Component | Technology / Approach |
+A separate batch experiment was executed to investigate scheduling behavior under different simulation conditions.
+
+### Experimental Configuration
+
+| Parameter | Value |
 |---|---|
-| Programming Language | Java |
-| Data Processing | CSV-based environmental data processing |
-| Dataset Format | CSV, XLSX |
-| Scheduling | Custom scheduling algorithms |
-| Optimization | Multi-objective evaluation |
-| Testing | Automated tests |
-| Version Control | Git and GitHub |
+| Scenario groups | 9 |
+| Generated jobs per scenario | 200 |
+| Random seeds | 30 |
+| Scheduling strategies | Conventional, CarbonOnly, MultiImpact |
+| Dataset | Hybrid |
+| Environmental indicators | Four |
+| Experiment type | Simulation-based |
 
-*Update this section to reflect the final repository dependencies and tools.*
+### Scenario Groups
+
+1. Baseline workload conditions
+2. Deadline tightness
+3. Network bandwidth
+4. Input-data size
+5. Forecast uncertainty
+6. Transfer-energy intensity
+7. Pollutant ablation
+8. Normalization method
+9. Environmental-weight sensitivity
+
+### Generated Experiment Files
+
+| File | Purpose |
+|---|---|
+| `runs.csv` | Individual experiment-run records |
+| `summary.csv` | Aggregated experimental statistics |
+| `paired_tests.csv` | Paired statistical comparisons |
+
+Output directory:
+
+```text
+results_stage5_final/
+```
+
+The batch experiment generated run-level, summary and paired-comparison records.
+
+**Important:** Numerical results from the Stage 5 batch experiment must be extracted directly from its final CSV files before reporting them. They must not be confused with the separate 100-job, 10-seed dashboard comparison above.
 
 ---
 
-## 📂 Project Structure
+## 🧠 10. Research Contributions
+
+### 1. Multi-Dimensional Environmental Evaluation
+
+Investigates environmental scheduling beyond CO₂ by incorporating SO₂, NOx and PM2.5 indicators.
+
+### 2. Adaptive Workload Scheduling
+
+Evaluates RUN, WAIT and TRANSFER alternatives across geographically distributed region proxies.
+
+### 3. Operational Constraint Integration
+
+Considers deadline, capacity, network, security and data-location constraints during candidate evaluation.
+
+### 4. Comparative Scheduling Framework
+
+Implements three scheduling strategies under a shared simulation environment.
+
+### 5. Experimental Sensitivity Analysis
+
+Investigates the influence of deadline tightness, network conditions, transfer energy, pollutant selection, normalization and environmental weights.
+
+---
+
+## 🛠️ 11. Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Java 21 | Core application and scheduling engine |
+| Maven | Build and dependency management |
+| HTML | Dashboard structure |
+| CSS | Dashboard styling |
+| JavaScript | Dashboard interactions |
+| JDK Built-in HTTP Server | Web dashboard server |
+| CSV | Environmental data and experiment outputs |
+| Git | Version control |
+| GitHub | Source-code collaboration |
+
+---
+
+## 📂 12. Project Structure
 
 ```text
 Eco-Scheduler/
@@ -256,130 +423,114 @@ Eco-Scheduler/
 │           └── ...
 │
 ├── data/
-│   ├── raw/
-│   ├── processed/
-│   └── environmental/
-│
-├── results/
-│   ├── conventional/
-│   ├── carbon_only/
-│   └── multi_impact/
+│   ├── environmental/
+│   ├── regions/
+│   └── network/
 │
 ├── docs/
 │   ├── architecture/
-│   ├── research/
-│   └── methodology/
+│   ├── algorithm/
+│   └── research/
 │
+├── results/
+├── results_phase5/
+├── results_modeled/
+├── results_stage5_final/
+│
+├── pom.xml
 ├── README.md
 └── .gitignore
 ```
 
-*Illustrative logical structure. Refer to the actual repository for exact paths and filenames.*
+The directory names above describe the project's logical organization. Refer to the actual repository for the complete package and file structure.
 
 ---
 
-## 🚀 Getting Started
+## 🚀 13. Getting Started
 
 ### Prerequisites
 
-- Java Development Kit (JDK)
+- Java JDK 21
+- Apache Maven
 - Git
-- IntelliJ IDEA, Eclipse, or VS Code
-- Required project dependencies
-- Environmental CSV datasets
+- IntelliJ IDEA, Eclipse or VS Code
 
-### 1. Clone the Repository
+### Step 1: Clone the Repository
 
 ```bash
 git clone YOUR_GITHUB_REPOSITORY_URL
 ```
 
-### 2. Navigate to the Project
+### Step 2: Navigate to the Project
 
 ```bash
 cd Eco-Scheduler
 ```
 
-### 3. Open the Project
+### Step 3: Build the Project
 
-Import the repository into your Java IDE and configure the required JDK and dependencies.
+```bash
+mvn clean package
+```
 
-### 4. Configure Environmental Data
+### Step 4: Run the Application
 
-Place the required environmental datasets in their configured project locations.
+Use the configured Java application entry point or packaged JAR according to the project instructions.
 
-Verify that:
+### Step 5: Execute Experiments
 
-- File paths are correct.
-- Environmental units are consistent.
-- Missing values are handled explicitly.
-- Synthetic values are identifiable.
-- Source information is preserved.
+The experiment interface supports scenario-based execution.
 
-### 5. Run the Application
+Example configuration:
 
-Use the project's configured entry point and build instructions.
+```bash
+java -jar target/eco-scheduler-1.0.0.jar experiments --data ..\data --env-dataset hybrid --jobs 200 --seeds 30 --out ..\results_stage5_final
+```
 
-### 6. Execute Experiments
-
-Run the supported scheduling strategies and compare their outputs using the same workload and environmental inputs.
-
-*Exact execution commands depend on the repository's build configuration and application entry point.*
+The exact command depends on the working directory and project configuration.
 
 ---
 
-## 📊 Expected Output
+## ⚠️ 14. Limitations
 
-The experimental framework is designed to generate:
-
-- Scheduling decisions.
-- Environmental emission estimates.
-- Operational performance metrics.
-- Comparative scheduling results.
-- Experimental summaries and visualizations.
-
-The outputs help assess environmental and operational trade-offs between the three scheduling strategies.
-
----
-
-## ⚠️ Limitations
-
-1. Environmental data coverage is incomplete for certain pollutant-region combinations.
-2. Some values are synthetic and used for experimental testing.
-3. The evaluation is simulation-based rather than a direct measurement of physical cloud data centers.
-4. Scheduling decisions depend on the accuracy of environmental factors and model assumptions.
-5. Additional testing is required to validate all scheduling actions and optimization calculations.
-6. Real-world cloud deployment and live regional environmental integration remain future validation goals.
+1. The master environmental dataset has incomplete pollutant coverage.
+2. The hybrid dataset contains 11 synthetic illustrative values.
+3. The simulation uses national grid factors as geographical proxies rather than data-center-specific measurements.
+4. Energy, transfer, network and workload parameters include modeled assumptions.
+5. The simulator does not reproduce all production cloud infrastructure behavior.
+6. The framework does not execute actual AWS, Azure or GCP workload migration.
+7. Environmental optimization weights and normalization choices influence scheduling decisions.
+8. Further validation is required before making real-world environmental performance claims.
 
 ---
 
-## 🔮 Future Enhancements
+## 🔮 15. Future Enhancements
 
-- Integration with live regional electricity-grid carbon-intensity APIs.
-- Improved multi-pollutant environmental datasets.
+- Integration of live regional grid-emission data.
+- Improved multi-pollutant dataset coverage.
 - Real-time environmental data ingestion.
-- More realistic data-center power consumption models.
-- Improved workload migration and transfer cost modeling.
-- Cloud orchestration integration with AWS, Azure, or GCP.
-- Advanced optimization algorithms.
+- More realistic data-center power models.
+- Improved network and transfer-energy estimation.
+- Cloud workload orchestration integration.
+- Advanced multi-objective optimization algorithms.
 - Real-world workload benchmarking.
 - Validation using deployed cloud infrastructure.
 
 ---
 
-## 🌍 Real-World Applications
+## 🌍 16. Potential Applications
 
-The framework could be explored in:
+Eco-Scheduler could be explored in:
 
 - Sustainable cloud data centers.
-- Geo-distributed computing environments.
+- Geo-distributed computing.
 - Green cloud workload orchestration.
-- Environmentally aware cloud infrastructure management.
+- Environmentally aware workload placement.
 - Sustainable distributed systems research.
 
 ---
 
-## 🤝 Collaboration
+## 🤝 17. Collaboration
 
 Contributions and research improvements are welcome.
 
@@ -388,7 +539,9 @@ Contributions and research improvements are welcome.
 3. Implement your changes.
 4. Run the available tests.
 5. Commit your changes.
-6. Submit a pull request for review.
+6. Submit a pull request.
+
+Example:
 
 ```bash
 git checkout -b feature/your-feature
@@ -399,18 +552,22 @@ git push origin feature/your-feature
 
 ---
 
-## 📜 Research Integrity
+## 📜 18. Research Integrity
 
-Eco-Scheduler is a simulation-based research framework. Environmental input provenance, synthetic assumptions, experimental methodology, and limitations should be documented clearly.
+Eco-Scheduler is a simulation-based research prototype.
 
-Experimental emission estimates must not be represented as direct real-world measurements.
+Environmental data provenance, synthetic assumptions, emission-model boundaries, experimental configurations and limitations are documented to support transparent research evaluation.
 
-The project aims to contribute to research and experimentation in environmentally responsible cloud workload scheduling.
+The displayed dashboard results are modeled simulation outputs and must not be interpreted as direct measurements of real-world cloud data-center emissions.
+
+The project aims to investigate environmentally responsible workload scheduling through multi-dimensional environmental evaluation.
 
 ---
 
 <p align="center">
-  <b>🌱 Towards Environmentally Responsible Cloud Computing</b>
+  <b>🌱 Eco-Scheduler</b>
   <br>
-  <i>Optimize Workloads. Consider the Environment. Build a Sustainable Digital Future.</i>
+  <i>Optimize Workloads. Consider Every Environmental Impact.</i>
+  <br><br>
+  <b>Towards a More Sustainable Cloud Computing Future.</b>
 </p>
